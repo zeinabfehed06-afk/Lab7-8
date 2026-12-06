@@ -3,7 +3,7 @@
 // ChatGPT helped me write and understand the JavaScript code.
 
 const pageTitle = document.querySelector("#pageTitle");
-pageTitle.textContent = "Campus Cafe Menu";
+pageTitle.textContent = "Welcome to Campus Cafe";
 
 const note = document.querySelector("#note");
 const noteBtn = document.querySelector("#noteBtn");
