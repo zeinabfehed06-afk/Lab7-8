@@ -20,3 +20,87 @@ noteBtn.addEventListener("click", function () {
         noteBtn.setAttribute("aria-expanded", "true");
     }
 });
+
+const themeBtn = document.querySelector("#themeBtn");
+const html = document.documentElement;
+
+// Dark mode
+themeBtn.addEventListener("click", function () {
+    if (html.getAttribute("data-bs-theme") === "dark") {
+        html.setAttribute("data-bs-theme", "light");
+        themeBtn.textContent = "Dark mode";
+        themeBtn.setAttribute("aria-pressed", "false");
+    } else {
+        html.setAttribute("data-bs-theme", "dark");
+        themeBtn.textContent = "Light mode";
+        themeBtn.setAttribute("aria-pressed", "true");
+    }
+});
+
+// Show price
+function priceLabel(price) {
+    if (price === 0) {
+        return "Free";
+    } else if (price < 5) {
+        return "Under $5";
+    } else {
+        return `$${price}`;
+    }
+}
+
+
+// Create cards
+function cardHTML(item) {
+    return `
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">${item.title}</h2>
+                    <p>${item.category}</p>
+                    <p>${priceLabel(item.price)}</p>
+                    <button type="button"
+                        class="btn btn-outline-primary save-btn"
+                        data-id="${item.id}"
+                        aria-pressed="false">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+
+const tourList = document.querySelector("#tourList");
+
+tourList.innerHTML = items.map(cardHTML).join("");
+
+const savedCount = document.querySelector("#savedCount");
+let count = 0;
+
+savedCount.textContent = count;
+savedCount.setAttribute("role", "status");
+
+
+// Save items
+tourList.addEventListener("click", function (event) {
+    const button = event.target.closest(".save-btn");
+
+    if (!button) {
+        return;
+    }
+
+    button.classList.toggle("is-saved");
+
+    if (button.classList.contains("is-saved")) {
+        button.textContent = "Saved";
+        button.setAttribute("aria-pressed", "true");
+        count = count + 1;
+    } else {
+        button.textContent = "Save";
+        button.setAttribute("aria-pressed", "false");
+        count = count - 1;
+    }
+
+    savedCount.textContent = count;
+});
