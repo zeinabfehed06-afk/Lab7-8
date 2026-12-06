@@ -9,19 +9,65 @@ function show(text) {
   results.appendChild(li);
 }
 
-// Example of using it (you can delete this line):
-show("Warm-up page is working");
+// Task 1
+const studentName = "Zeinab";
+const city = "Mississauga";
+let visits = 0;
 
-// Task 1: Variables
+visits = visits + 1;
 
-
-// Task 2: Function and if (ticketLabel)
-
-
-// Task 3: Array of places
+show(`Hello, ${studentName} from ${city}. Visits: ${visits}`);
 
 
-// Task 4: Array of objects
+// Task 2 (Return ticket type)
+function ticketLabel(age) {
+    if (age < 12) {
+        return "Child";
+    } else if (age < 65) {
+        return "Adult";
+    } else {
+        return "Senior";
+    }
+}
+
+show(ticketLabel(8));
+show(ticketLabel(30));
+show(ticketLabel(70));
 
 
-// Task 5: Function with a loop (totalPrice)
+// Task 3
+const places = ["Mississauga", "Toronto", "Oakville", "Ottawa", "Brampton"];
+
+show(places.length);
+show(places[places.length - 1]);
+
+for (const place of places) {
+    show(place);
+}
+
+
+// Task 4
+const products = [
+    {title: "Coffee", category: "Drinks", price: 3},
+    {title: "Cookie", category: "Snacks", price: 2},
+    {title: "Sandwich", category: "Meals", price: 7},
+    {title: "Tea", category: "Drinks", price: 2}
+];
+
+for (const product of products) {
+    show(`${product.title}: $${product.price}`);
+}
+
+
+// Task 5 (total price)
+function totalPrice(items) {
+    let total = 0;
+
+    for (const item of items) {
+        total = total + item.price;
+    }
+
+    return total;
+}
+
+show(`Total price: $${totalPrice(products)}`);
